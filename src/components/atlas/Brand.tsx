@@ -10,18 +10,18 @@ type Props = {
   subtitle?: boolean;
 };
 
-/** Marca "zedCodex Atlas". Enlaza al mapa principal. */
+/** Marca "zedCodex ". Enlaza al mapa principal. */
 export function AtlasBrand({ size = 34, className, subtitle = true }: Props) {
   return (
     <Link href="/" className={cn("flex items-center gap-3", className)}>
       <Logo size={size} alt="" />
       <span className="leading-tight">
         <span className="block text-sm font-semibold tracking-tight text-ink">
-          zedCodex Atlas
+          zedCodex
         </span>
         {subtitle ? (
           <span className="block text-[10px] uppercase tracking-[0.18em] text-muted">
-            Portafolio geoespacial
+            Portafolio
           </span>
         ) : null}
       </span>

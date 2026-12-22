@@ -38,9 +38,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
-  if (!project) return { title: "Proyecto no encontrado — zedCodex Atlas" };
+  if (!project) return { title: "Proyecto no encontrado — zedCodex" };
   return {
-    title: `${project.title} — zedCodex Atlas`,
+    title: `${project.title} — zedCodex `,
     description: project.description,
   };
 }
