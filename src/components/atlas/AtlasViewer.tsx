@@ -4,7 +4,12 @@ import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { MapPanel, type MapMarker } from "@/components/map";
-import { GitHubIcon, LayersIcon, MailIcon } from "@/components/ui/Icons";
+import {
+  GitHubIcon,
+  LayersIcon,
+  LinkedinIcon,
+  MailIcon,
+} from "@/components/ui/Icons";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { slugify } from "@/lib/slug";
 import type {
@@ -197,6 +202,30 @@ export function AtlasViewer({
                     GitHub
                   </a>
                 ) : null}
+                {profile.linkedinUrl ? (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-white"
+                  >
+                    <LinkedinIcon className="h-4 w-4" />
+                    LinkedIn
+                  </a>
+                ) : null}
+                {/* Sitio web comentado por ahora (en la BD apunta a este mismo portafolio).
+                {profile.websiteUrl ? (
+                  <a
+                    href={profile.websiteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-white"
+                  >
+                    <GlobeIcon className="h-4 w-4" />
+                    Sitio web
+                  </a>
+                ) : null}
+                */}
                 {profile.email ? (
                   <a
                     href={`mailto:${profile.email}`}
