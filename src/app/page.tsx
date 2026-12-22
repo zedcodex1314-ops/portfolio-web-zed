@@ -1,21 +1,7 @@
-import {
-  Contact,
-  Education,
-  Experience,
-  Hero,
-  Projects,
-  Skills,
-} from "@/components/sections";
+import { AtlasViewer } from "@/components/atlas";
+import { getAtlasData } from "@/lib/services/atlas.service";
 
 export default async function Home() {
-  return (
-    <div className="bg-[#0a0a0f]">
-      <Hero />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Education />
-      <Contact />
-    </div>
-  );
+  const data = await getAtlasData();
+  return <AtlasViewer {...data} />;
 }

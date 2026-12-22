@@ -1,3 +1,4 @@
+export * from "./atlas.service";
 export * from "./projects.service";
 export * from "./skills.service";
 export * from "./experience.service";

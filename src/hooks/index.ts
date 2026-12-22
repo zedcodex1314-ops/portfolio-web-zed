@@ -1,2 +1,2 @@
 export * from "./useFadeInOnScroll";
-export * from "./useTypingEffect";
+export * from "./usePrefersReducedMotion";

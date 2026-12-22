@@ -41,7 +41,7 @@ export interface Experience {
   companyLogoUrl: string;
   startDate: string;
   endDate: string | null;
-  current: boolean;
+  isCurrent: boolean;
   sortOrder: number;
 }
 

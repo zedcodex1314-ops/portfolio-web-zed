@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "zedCodex — Developer Portfolio",
-  description: "Dark cyberpunk developer portfolio built with Next.js.",
+  title: "zedCodex — Portafolio",
+  description:
+    "Visor GIS del portafolio de Carlos Vladimir Mamani Yangali: ingeniero Full Stack especializado en React, Next.js, Node.js y sistemas geoespaciales (PostGIS, OpenLayers, GeoServer).",
+  icons: { icon: "/logo.png" },
 };
 
 export default function RootLayout({
@@ -26,14 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0a0a0f] text-zinc-100">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { PropsWithChildren } from "react";
 
 import { useFadeInOnScroll } from "@/hooks/useFadeInOnScroll";
@@ -8,23 +8,39 @@ import { cn } from "@/lib/cn";
 
 type Props = PropsWithChildren<{
   className?: string;
+  /** Clase extra para el contenedor interior (padding, etc.). */
+  innerClassName?: string;
 }>;
 
-export function GlowCard({ children, className }: Props) {
+/**
+ * Tarjeta con marco degradado azul→violeta de 1px.
+ * El interior es opaco para que el marco se vea como una sola línea fina
+ * (sin franjas sobrantes). Respeta "reducir movimiento".
+ */
+export function GlowCard({ children, className, innerClassName }: Props) {
   const { ref, isVisible } = useFadeInOnScroll<HTMLDivElement>();
+  const reduceMotion = useReducedMotion();
+  const shown = reduceMotion || isVisible;
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 14 }}
-      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       className={cn(
-        "group relative rounded-2xl p-[1px] bg-gradient-to-r from-cyan-400/60 via-purple-500/40 to-cyan-400/60",
+        "group relative rounded-2xl p-px transition-colors duration-300",
+        "bg-gradient-to-br from-sky/45 via-violet/35 to-sky/20",
+        "hover:from-sky/70 hover:via-violet/55 hover:to-sky/40",
         className
       )}
     >
-      <div className="rounded-2xl bg-[#0a0a0f]/70 backdrop-blur-md border border-white/10 shadow-[0_0_0_1px_rgba(0,212,255,0.12)] transition-shadow duration-300 group-hover:shadow-[0_0_24px_rgba(0,212,255,0.22)]">
+      <div
+        className={cn(
+          "h-full rounded-[15px] border border-line/70 bg-surface",
+          innerClassName
+        )}
+      >
         {children}
       </div>
     </motion.div>
